@@ -1,62 +1,57 @@
 ---
 layout: page
-title: Dialysis care — surveillance, vaccination, and access
-description: Trials and national studies on COVID-19 surveillance in dialysis facilities and on where dialysis care is disappearing.
+title: Modeling rapid kidney decline in CKDu
+description: The same data, three models, and a tenfold difference in who counts as a rapid decliner.
 importance: 3
 category: work
 related_publications: true
 ---
 
-People receiving in-center hemodialysis attend a clinical facility three times a
-week, every week. During the pandemic that made them both unusually exposed and
-unusually observable — a population where surveillance was feasible precisely
-because they could not stay home.
+Chronic kidney disease of uncertain etiology affects agricultural communities in
+Sri Lanka without diabetes or hypertension to explain it. Identifying who is
+declining fast is the first step toward understanding why — and it turns out to
+depend uncomfortably on how you ask.
 
-## Surveillance and vaccination
+## The question
 
-A pilot established that SARS-CoV-2 screening during routine hemodialysis was
-feasible and acceptable to patients {% cite anand2023feasibility %}. That scaled
-into a nationwide cluster randomized trial across 62 US Renal Care dialysis
-centers {% cite montezrath2024acceptance %}, conducted under the NIH
-[RADx-UP](https://radx-up.org/about/) initiative, whose aim is improving access
-to COVID-19 testing in underserved communities.
+"Rapid decline" sounds like an observation. It is a modeling choice.
 
-My role on the trial was the weekly data pipeline — cleaning and processing
-testing data, building the tables and figures clinicians actually read, handling
-missing data by multiple imputation with chained equations, and using
-generalized estimating equations to account for clustering by facility.
+In the Kidney Progression Project — 292 participants in an endemic area,
+followed since 2017 — I proposed and implemented comparisons of three approaches
+to the same eGFR trajectories:
 
-Separately, we asked whether wastewater could substitute for case reporting once
-at-home testing made official case counts unreliable
-{% cite varkila2023wastewater %}. Using public data from more than 250 U.S.
-counties, we found that *wastewater percentile* — a county’s current
-concentration relative to its own historic peak — predicted high case rates with
-an AUC of 0.95 in early 2022, with a threshold around the 51st percentile
-maximizing sensitivity and specificity. Performance degraded in later quarters,
-which is itself informative: as reporting decayed, the wastewater signal and the
-official counts diverged.
+- **Individual-level OLS slopes** — one regression per participant
+- **Linear mixed-effects models** — individual slopes shrunk toward the
+  population mean
+- **Latent class mixed models** — participants sorted into distinct trajectory
+  classes
 
-A preprint examines whether the *time of day* a patient receives a SARS-CoV-2
-vaccination is associated with their antibody response
-{% cite subramanian2025timeofday %} — a circadian question that the fixed,
-repeating schedule of dialysis care happens to make answerable.
+Each was fitted both pooled and sex-stratified.
 
-## Access
+## The result
 
-The other half of this thread is structural rather than clinical: a serial
-cross-sectional study of dialysis facility closures across the U.S. from 2018 to
-2024 {% cite varkila2026closures %}. Closures are not distributed evenly, and
-for a treatment that requires physically attending a facility three times a
-week, distance is not an inconvenience — it is a determinant of whether
-treatment happens.
+On identical data, the proportion classified as rapid decliners ranged from
+**2.8% to 31.0% among women** and **0.9% to 20.8% among men** — a more than
+tenfold spread, driven only by the choice of model and whether it was fitted
+pooled or stratified.
 
-Related work looks at the gap between how patients understand their kidney
-disease and their clinical diagnosis in California's Central Valley
-{% cite contreras2026cjasn %}, and at kidney function differences across rural
-and urban communities in India {% cite subramanian2025india %}.
+The disagreement is not noise. Pooled mixed models over-shrink individual slopes
+relative to stratified fits, because they borrow strength across groups whose
+trajectories differ. A single reported prevalence of rapid decline therefore
+conceals a decision that changes the answer by an order of magnitude.
 
-## My role
+## Why it matters downstream
 
-Across these studies I contributed statistical programming and analysis, working
-with the nephrology and epidemiology teams at Stanford who led the clinical
-design.
+This work provided the analytic basis for a subsequent machine-learning study of
+CKDu progression in the same cohort, on which I am second author (manuscript in
+preparation; World Congress of Nephrology 2026 abstract). A prediction model
+inherits whatever definition of the outcome you hand it — so the question of how
+"rapid decline" is defined is upstream of every model trained to predict it.
+
+First-author poster, Joint Statistical Meetings 2024; also presented at the 2024
+Stanford SRP Poster Symposium.
+
+## Related work in this cohort
+
+The same cohort supports work on natural history and risk factors for kidney
+function decline {% cite hewavitharana2023ckdu %}.
