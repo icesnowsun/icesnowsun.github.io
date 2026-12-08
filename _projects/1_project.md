@@ -1,67 +1,54 @@
 ---
 layout: page
-title: Modeling rapid kidney decline in CKDu
-description: Which statistical model you choose changes who counts as a rapid decliner.
+title: Prediction models and causal designs in EHR data
+description: Target trial emulation and difference-in-differences studies built in Epic Cosmos.
 importance: 1
 category: work
-related_publications: true
+related_publications: false
 ---
 
-Chronic kidney disease of uncertain etiology (CKDu) affects agricultural
-communities in Sri Lanka without the usual drivers of kidney disease —
-diabetes and hypertension — to explain it. Identifying who is declining
-rapidly is the first step toward understanding why, and it turns out to depend
-uncomfortably on how you ask.
+Electronic health records are not a study. They are the residue of care — who
+came in, how often they were tested, what someone chose to write down. A
+prediction model fitted to that residue learns the care pattern as much as the
+disease, and the gap between those two things is where most of my current work
+sits.
 
-## The question
+## Target trial emulation: herpes zoster vaccination
 
-"Rapid decline" sounds like an observation. It is actually a modeling choice.
-In the Kidney Progression Project (KIPP) — a cohort of 292 individuals with CKDu
-in an endemic area of Sri Lanka, followed over three years — I compared three
-approaches to the same eGFR trajectories:
+Patients with end-stage kidney disease and kidney transplant recipients are
+immunosuppressed and at elevated risk of herpes zoster, but they are also
+systematically underrepresented in vaccine trials. A randomized trial in this
+population would be slow and, in parts, ethically fraught.
 
-- **Ordinary least squares** — a slope per participant, fit independently
-- **Linear mixed-effects** — participant slopes shrunk toward the population mean
-- **Latent class mixed-effects** — participants sorted into distinct trajectory groups
+Target trial emulation asks what trial you *would* have run, then builds that
+design explicitly out of observational data — eligibility, treatment assignment,
+time zero, follow-up, outcome — rather than regressing an outcome on an exposure
+and hoping. The discipline of writing the protocol first is what rules out the
+immortal time and prevalent-user biases that quietly sink naïve EHR analyses.
 
-Each gives a defensible answer. They do not give the same answer, and the
-disagreement is not random noise: the models differ systematically in which
-participants they flag, because they make different assumptions about whether
-decline is a continuum or a set of types.
+I am the primary biostatistician on this study: I construct the cohorts in SQL
+against Epic Cosmos and write the analysis code.
 
-## Approach
+## Difference-in-differences: sugar-sweetened beverage taxes
 
-Analyses were run pooled and stratified by sex, in R. Beyond the headline
-comparison, two things needed care:
+Several U.S. jurisdictions introduced soda taxes; neighboring ones did not.
+That is the shape of a natural experiment, and the question is whether the tax
+moved rates of kidney stones, chronic kidney disease, and diabetes.
 
-- **Censoring.** Participants enter and leave observation at different points,
-  and the shape of that censoring interacts with slope estimation in ways that
-  can manufacture apparent rapid decline.
-- **Classification disagreement.** Rather than picking a winner, the useful
-  output was characterizing *where* the methods diverge and what kind of
-  participant falls into the gap.
+Difference-in-differences compares the change in taxed areas against the change
+in untaxed ones, so anything trending the same way in both — a secular shift in
+diagnosis, a coding change — cancels out. What it cannot absorb is a difference
+in *trend* that predates the policy, which is why the parallel-trends check is
+the analysis rather than a footnote to it.
 
-I planned and validated the analyses jointly with a faculty mentor and wrote
-the first-author poster {% cite yu2024rapiddecline %}, presented at the Joint
-Statistical Meetings in 2024 and at the Stanford SRP Poster Symposium.
+Presented at the Western Section of the American Urological Association 2026
+annual meeting; manuscript in preparation. I am the sole biostatistician on the
+accompanying pilot grant.
 
-## Related work in this cohort
+## Why this line of work
 
-The same Sri Lankan cohort supports work on natural history and risk factors
-{% cite hewavitharana2023ckdu %} — which found the overall rate of decline slow,
-resembling other non-albuminuric chronic kidney disease, with no clear
-biochemical marker such as hypokalemia or hyperuricemia — and a case-control
-study of drinking water and agricultural exposures among women in endemic and
-non-endemic regions {% cite contreras2026water %}.
-
-The wider project is a collaboration running since 2016 between U.S. and Sri
-Lankan researchers in nephrology, pathology, molecular biology, and
-environmental geochemistry. I joined as the biostatistician in 2022.
-
-## What I take from it
-
-A single reported definition of rapid decline hides a decision that changes the
-answer. Reporting the sensitivity of a finding to model class is cheap, and in
-this setting it is more informative than the point estimate. The practical aim
-is a method a clinician can actually use: identifying who is declining quickly,
-early enough for it to matter.
+Both studies are built on the same data substrate, and both are exercises in
+asking what a design can and cannot recover from records collected for a
+different purpose. That is the question I want to keep working on: how testing
+frequency, patient selection, and what gets captured shape what a model learns —
+and whether it survives contact with a population it was not fitted on.
