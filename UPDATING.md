@@ -14,10 +14,10 @@ build that takes ~4 minutes and writes to the `gh-pages` branch. Never edit
 This is the thing most often forgotten. The web CV and the PDF are **separate
 files** and do not update each other.
 
-| File | What it is |
-|---|---|
-| `_pages/cv.md` | The `/cv/` page visitors read — hand-written Markdown |
-| `assets/pdf/cv.pdf` | The file behind the "Download PDF" button |
+| File                | What it is                                            |
+| ------------------- | ----------------------------------------------------- |
+| `_pages/cv.md`      | The `/cv/` page visitors read — hand-written Markdown |
+| `assets/pdf/cv.pdf` | The file behind the "Download PDF" button             |
 
 **When the CV changes, update both.** Updating only the PDF leaves the page
 contradicting it, which reads worse than not updating at all.
@@ -93,15 +93,15 @@ Manuscripts in preparation go in the hand-written block at the top of
 
 ## Where things live
 
-| What | File |
-|---|---|
-| Homepage bio | `_pages/about.md` |
-| Web CV | `_pages/cv.md` |
-| Publications page | `_pages/publications.md` |
-| Research project cards | `_projects/1–4_project.md` |
-| News items | `_news/announcement_*.md` |
-| Social links, ORCID, Scholar ID, CV path | `_data/socials.yml` |
-| Site title, name, URL, citation style | `_config.yml` |
+| What                                     | File                       |
+| ---------------------------------------- | -------------------------- |
+| Homepage bio                             | `_pages/about.md`          |
+| Web CV                                   | `_pages/cv.md`             |
+| Publications page                        | `_pages/publications.md`   |
+| Research project cards                   | `_projects/1–4_project.md` |
+| News items                               | `_news/announcement_*.md`  |
+| Social links, ORCID, Scholar ID, CV path | `_data/socials.yml`        |
+| Site title, name, URL, citation style    | `_config.yml`              |
 
 **Social links are in `_data/socials.yml`, not `_config.yml`.** al-folio v1.x
 moved them. Most tutorials online predate this and will send you to the wrong
