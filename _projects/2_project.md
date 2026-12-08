@@ -1,46 +1,53 @@
 ---
 layout: page
 title: Measuring who a cohort actually represents
-description: A generalizability score for comparing a study sample against the population it claims to describe.
+description: A generalizability score for RADx-UP, and what aggregate scores hide.
 importance: 2
 category: work
-related_publications: true
+related_publications: false
 ---
 
-A research cohort recruited to study an underserved population can match that
-population on paper and still miss badly in the places that matter. Aggregate
-summaries are what hide this: a sample can look demographically close in the
-margins while being wrong in every joint category.
+RADx-UP is the NIH's COVID-19 testing initiative for underserved communities —
+more than 350,000 participants across 144 projects. It was designed to reach
+populations that research usually misses. Did it?
 
-## The question
+## Aggregates hide the thing you are checking for
 
-RADx-UP was designed to reach communities underrepresented in COVID-19
-research. Did it? Answering that requires more than comparing a few marginal
-percentages against the census.
+The standard move is to compare the cohort's demographics against census
+benchmarks, one variable at a time, and report how close they are. A
+similarity-based generalizability score does this formally and returns a single
+number.
 
-## Approach
+The trouble is that a cohort can match well on every margin and still be wrong
+in every joint category. Matching on sex and separately on age says nothing
+about whether you reached older men. Computing the score on **intersectional**
+strata rather than marginal ones is what makes the gap visible — and the gap is
+usually where the underserved subgroup lives.
 
-I computed demographic representativeness scores comparing the RADx-UP cohort
-against 2020 U.S. Census data, and programmed the comparisons so that gaps
-obscured by aggregate reporting became visible — and, importantly, *visualizable*.
-A score is only useful if someone can see where it comes from.
+## What I did
 
-This became the first-author poster {% cite yu2025representativeness %} at the
-Joint Statistical Meetings in 2025. After feedback there, I retitled and
-re-presented it at the Stanford SRP Poster Symposium as *Generalizability Score
-to Assess Sample Representativeness: Computation and Visualization*, shifting
-emphasis from the RADx-UP finding to the reusable method.
+I implemented the generalizability score against 2020 U.S. Census benchmarks
+across geographic and intersectional demographic strata, and showed that
+aggregate scores can mask subgroup differences.
+
+I also designed the visual presentation — radar charts and maps — that the study
+team adopted. A score is only useful if the people running the study can see
+where it comes from; a number alone invites either over-trust or dismissal.
+
+Separately, I derived and computed an alternative **power-weighted**
+aggregation, on the reasoning that a subgroup's contribution to a score should
+reflect what it contributes to the study's ability to detect anything. That
+analysis is ongoing.
+
+## Output
+
+First-author poster at the Joint Statistical Meetings 2025, re-presented at the
+Stanford SRP Poster Symposium after JSM feedback with the method rather than the
+cohort as the focus. First-author manuscript in preparation.
 
 ## Why it generalizes
 
-The construct is not specific to RADx-UP or to COVID-19. Any study that claims
-to speak for a population invites the same question, and most answer it with a
-table of marginal distributions. A score plus a visualization makes the gap
-legible to the people running the study, not just to the statistician.
-
-## Related infrastructure
-
-The same trial supported reusable data workflows and R/SAS functions I built for
-baseline tables, standardized differences, and missing-data summaries — the
-unglamorous layer that makes this kind of analysis repeatable rather than a
-one-off.
+Nothing here is specific to RADx-UP or to COVID-19. Any study claiming to speak
+for a population faces the same question, and most answer it with a table of
+marginal distributions. The useful output is not a verdict on one cohort — it is
+a procedure, and a picture, that a study team can run on itself.
