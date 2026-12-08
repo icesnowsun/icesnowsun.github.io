@@ -1,0 +1,242 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Dialysis care — surveillance, vaccination, and access | Xue Yu </title> <meta name="author" content="Xue Yu"> <meta name="description" content="A nationwide screening trial, a circadian vaccination question, and where dialysis care is disappearing."> <meta name="keywords" content="biostatistics, nephrology, chronic kidney disease, CKDu, longitudinal modeling, mixed-effects models, representativeness, generalizability, reproducible research, Stanford"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A7%AC&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://icesnowsun.github.io/projects/5_project/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Xue</span> Yu </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Dialysis care — surveillance, vaccination, and access</h1> <p class="post-description">A nationwide screening trial, a circadian vaccination question, and where dialysis care is disappearing.</p> </header> <article> <p>People receiving in-center hemodialysis attend a clinical facility three times a week, every week. During the pandemic that made them both unusually exposed and unusually observable — a population where surveillance was feasible precisely because they could not stay home.</p> <h2 id="surveillance">Surveillance</h2> <p>A pilot established that SARS-CoV-2 screening during routine hemodialysis was feasible and acceptable to patients <a class="citation" href="#anand2023feasibility">(1)</a>. It scaled into a nationwide cluster randomized trial across 62 US Renal Care dialysis centers <a class="citation" href="#montezrath2024acceptance">(2)</a>, conducted under the NIH <a href="https://radx-up.org/about/" rel="external nofollow noopener" target="_blank">RADx-UP</a> initiative. I was the study biostatistician — study design, data management, and analysis — handling missing data by multiple imputation with chained equations and using generalized estimating equations to account for clustering by facility.</p> <p>Separately, we asked whether wastewater could substitute for case reporting once at-home testing made official counts unreliable <a class="citation" href="#varkila2023wastewater">(3)</a>. Using public data from more than 250 U.S. counties, <em>wastewater percentile</em> — a county’s concentration relative to its own historic peak — predicted high case rates with an AUC of 0.95 in early 2022. The work was covered by <em>The New York Times</em> and CIDRAP News.</p> <h2 id="vaccination-timing">Vaccination timing</h2> <p>A preprint examines whether the <em>time of day</em> a patient receives a SARS-CoV-2 vaccination is associated with their antibody response <a class="citation" href="#subramanian2025timeofday">(4)</a> — a circadian question that the fixed, repeating schedule of dialysis care happens to make answerable.</p> <h2 id="access">Access</h2> <p>The other half of this thread is structural: a serial cross-sectional study of dialysis facility closures across the U.S. from 2018 to 2024 <a class="citation" href="#varkila2026closures">(5)</a>. For a treatment requiring physical attendance three times a week, distance is not an inconvenience — it determines whether treatment happens at all.</p> <p>That paper was selected as a <strong>2026 <em>AJKD</em> Editors’ Choice</strong> article — 7 of 75 original investigations — and received the inaugural <strong>James S. Kaufman Early Career Award</strong>.</p> <p>Related work examines the gap between how patients understand their kidney disease and their clinical diagnosis in California’s Central Valley <a class="citation" href="#contreras2026cjasn">(6)</a>, and kidney function differences across rural and urban communities in India <a class="citation" href="#subramanian2025india">(7)</a>.</p> </article> <h2>References</h2> <div class="publications"> <h2 class="bibliography">2026</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">AJKD</abbr> </div> <div id="varkila2026closures" class="col-sm-8"> <div class="title">Dialysis Facility Closures in the US From 2018 to 2024: A Serial Cross-Sectional Study</div> <div class="author"> M. R. J. Varkila, M. Montez-Rath, <em>Xue Yu</em>, and <span class="more-authors" title="click to view 7 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '7 more authors' ? 'N. Subramanian, D. K. Owens, B. Brady, G. A. Block, J. Parsonnet, G. M. Chertow, S. Anand' : '7 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">7 more authors</span> </div> <div class="periodical"> <em>American Journal of Kidney Diseases</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a class="award btn btn-sm z-depth-0" role="button">Editors’ Choice</a> <a href="https://doi.org/10.1053/j.ajkd.2025.12.003" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.1053/j.ajkd.2025.12.003" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="award hidden d-print-inline"> <p></p> <p>Selected as a <strong>2026 AJKD Editors’ Choice</strong> article for the <em>James S. Kaufman Early Career Award</em>.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">varkila2026closures</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Dialysis Facility Closures in the {US} From 2018 to 2024: A Serial Cross-Sectional Study}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Varkila, M. R. J. and {Montez-Rath}, M. and Yu, Xue and Subramanian, N. and Owens, D. K. and Brady, B. and Block, G. A. and Parsonnet, J. and Chertow, G. M. and Anand, S.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{American Journal of Kidney Diseases}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{87}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{6}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{750--760.e1}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1053/j.ajkd.2025.12.003}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">CJASN</abbr> </div> <div id="contreras2026cjasn" class="col-sm-8"> <div class="title">Why Am I on Dialysis? Gaps in Rural CKD Care in Central California</div> <div class="author"> M. Contreras Nieves, A. Aziz, A. Powers, and <span class="more-authors" title="click to view 17 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '17 more authors' ? 'E. Banda, S. Jaskulak, M. Cerezo, I. Ramirez, Xue Yu, M. Moreno, D. Jimenez, I. Ajang, P. Garcia, H. Dhingra, G. G. Krishna, M. R. Lunn, M. Kurella Tamura, M. Montez-Rath, J. Rodriguez, T. Yang, S. Anand' : '17 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">17 more authors</span> </div> <div class="periodical"> <em>Clinical Journal of the American Society of Nephrology</em>, 2026 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.2215/CJN.0000000965" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.2215/CJN.0000000965" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">contreras2026cjasn</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Why Am I on Dialysis? Gaps in Rural {CKD} Care in Central California}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{{Contreras Nieves}, M. and Aziz, A. and Powers, A. and Banda, E. and Jaskulak, S. and Cerezo, M. and Ramirez, I. and Yu, Xue and Moreno, M. and Jimenez, D. and Ajang, I. and Garcia, P. and Dhingra, H. and Krishna, G. G. and Lunn, M. R. and {Kurella Tamura}, M. and {Montez-Rath}, M. and Rodriguez, J. and Yang, T. and Anand, S.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Clinical Journal of the American Society of Nephrology}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{21}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{9}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{1660--1663}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.2215/CJN.0000000965}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 class="bibliography">2025</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">preprint</abbr> </div> <div id="subramanian2025timeofday" class="col-sm-8"> <div class="title">Time of Day of SARS-CoV-2 Vaccination and Antibody Response in Patients Receiving Dialysis</div> <div class="author"> N. Subramanian, <em>Xue Yu</em>, M. Varkila, and <span class="more-authors" title="click to view 10 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '10 more authors' ? 'P. Hunsader, C. Morgan, S. Mehta, M. Dittrich, G. Block, D. K. Owens, J. Parsonnet, G. M. Chertow, S. Anand, M. Montez-Rath' : '10 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">10 more authors</span> <i class="fa-solid fa-circle-info ml-1" data-toggle="popover" data-placement="top" data-html="true" data-content="Preprint, posted 23 July 2025. Not yet peer reviewed."> </i> </div> <div class="periodical"> <em>SSRN</em>, Jul 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.2139/ssrn.5337673" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.2139/ssrn.5337673" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">subramanian2025timeofday</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Time of Day of {SARS-CoV-2} Vaccination and Antibody Response in Patients Receiving Dialysis}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Subramanian, N. and Yu, Xue and Varkila, M. and Hunsader, P. and Morgan, C. and Mehta, S. and Dittrich, M. and Block, G. and Owens, D. K. and Parsonnet, J. and Chertow, G. M. and Anand, S. and {Montez-Rath}, M.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{SSRN}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
+  <span class="na">month</span> <span class="p">=</span> <span class="nv">jul</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.2139/ssrn.5337673}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">KI Reports</abbr> </div> <div id="subramanian2025india" class="col-sm-8"> <div class="title">Community-Specific Differences in Kidney Function in Rural and Urban India</div> <div class="author"> N. Subramanian, S. Anand, <em>Xue Yu</em>, and <span class="more-authors" title="click to view 10 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '10 more authors' ? 'M. E. Montez-Rath, P. Jarhyan, S. Rajan, N. S. Venkateshmurthy, A. Levin, D. Prabhakaran, P. Craig, P. Prabhakaran, S. Mohan, L. Jaacks' : '10 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">10 more authors</span> </div> <div class="periodical"> <em>Kidney International Reports</em>, 2025 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1016/j.ekir.2025.04.006" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.1016/j.ekir.2025.04.006" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">subramanian2025india</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Community-Specific Differences in Kidney Function in Rural and Urban {India}}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Subramanian, N. and Anand, S. and Yu, Xue and {Montez-Rath}, M. E. and Jarhyan, P. and Rajan, S. and Venkateshmurthy, N. S. and Levin, A. and Prabhakaran, D. and Craig, P. and Prabhakaran, P. and Mohan, S. and Jaacks, L.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Kidney International Reports}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{10}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{6}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{2035--2040}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1016/j.ekir.2025.04.006}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 class="bibliography">2024</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">JAMA Netw Open</abbr> </div> <div id="montezrath2024acceptance" class="col-sm-8"> <div class="title">Acceptance of SARS-CoV-2 Surveillance Testing Among Patients Receiving Dialysis: A Cluster Randomized Trial</div> <div class="author"> M. Montez-Rath, M. Varkila, <em>Xue Yu</em>, and <span class="more-authors" title="click to view 14 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '14 more authors' ? 'S. Brillhart, C. Morgan, A. Leppink, M. S. Block, S. Mehta, P. Hunsader, A. Fountaine, N. Subramanian, M. Dittrich, D. K. Owens, G. M. Chertow, J. Parsonnet, S. Anand, G. A. Block' : '14 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">14 more authors</span> </div> <div class="periodical"> <em>JAMA Network Open</em>, 2024 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1001/jamanetworkopen.2024.34159" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.1001/jamanetworkopen.2024.34159" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">montezrath2024acceptance</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Acceptance of {SARS-CoV-2} Surveillance Testing Among Patients Receiving Dialysis: A Cluster Randomized Trial}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{{Montez-Rath}, M. and Varkila, M. and Yu, Xue and Brillhart, S. and Morgan, C. and Leppink, A. and Block, M. S. and Mehta, S. and Hunsader, P. and Fountaine, A. and Subramanian, N. and Dittrich, M. and Owens, D. K. and Chertow, G. M. and Parsonnet, J. and Anand, S. and Block, G. A.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{JAMA Network Open}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{7}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{9}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{e2434159}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2024}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1001/jamanetworkopen.2024.34159}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li></ol> <h2 class="bibliography">2023</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">CJASN</abbr> </div> <div id="anand2023feasibility" class="col-sm-8"> <div class="title">Feasibility and Acceptability of SARS-CoV-2 Screening among Patients Receiving Hemodialysis: A Pilot Study</div> <div class="author"> S. Anand, M. Montez-Rath, M. Varkila, and <span class="more-authors" title="click to view 9 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '9 more authors' ? 'Xue Yu, M. Block, S. Brillhart, A. Leppink, P. Hunsader, D. K. Owens, G. M. Chertow, J. Parsonnet, G. A. Block' : '9 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">9 more authors</span> </div> <div class="periodical"> <em>Clinical Journal of the American Society of Nephrology</em>, 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.2215/CJN.0000000000000137" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.2215/CJN.0000000000000137" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">anand2023feasibility</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Feasibility and Acceptability of {SARS-CoV-2} Screening among Patients Receiving Hemodialysis: A Pilot Study}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Anand, S. and {Montez-Rath}, M. and Varkila, M. and Yu, Xue and Block, M. and Brillhart, S. and Leppink, A. and Hunsader, P. and Owens, D. K. and Chertow, G. M. and Parsonnet, J. and Block, G. A.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Clinical Journal of the American Society of Nephrology}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{18}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{7}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{930--932}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2023}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.2215/CJN.0000000000000137}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">JAMA Netw Open</abbr> </div> <div id="varkila2023wastewater" class="col-sm-8"> <div class="title">Use of Wastewater Metrics to Track COVID-19 in the US</div> <div class="author"> M. R. J. Varkila, M. E. Montez-Rath, J. A. Salomon, and <span class="more-authors" title="click to view 6 more authors" onclick=" var element=this; element.setAttribute('title', ''); var more_authors_text=element.textContent == '6 more authors' ? 'Xue Yu, G. A. Block, D. K. Owens, G. M. Chertow, J. Parsonnet, S. Anand' : '6 more authors'; var cursorPosition=0; var textAdder=setInterval(function(){ element.innerHTML = more_authors_text.substring(0, cursorPosition + 1); if (++cursorPosition == more_authors_text.length){ clearInterval(textAdder); } }, '10'); ">6 more authors</span> </div> <div class="periodical"> <em>JAMA Network Open</em>, 2023 </div> <div class="periodical"> </div> <div class="links"> <a href="https://doi.org/10.1001/jamanetworkopen.2023.25591" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> <a href="https://doi.org/10.1001/jamanetworkopen.2023.25591" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">HTML</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">varkila2023wastewater</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Use of Wastewater Metrics to Track {COVID-19} in the {US}}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Varkila, M. R. J. and {Montez-Rath}, M. E. and Salomon, J. A. and Yu, Xue and Block, G. A. and Owens, D. K. and Chertow, G. M. and Parsonnet, J. and Anand, S.}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{JAMA Network Open}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{6}</span><span class="p">,</span>
+  <span class="na">number</span> <span class="p">=</span> <span class="s">{7}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{e2325591}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2023}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1001/jamanetworkopen.2023.25591}</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Xue Yu. Built with <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a>. Last updated: December 08, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "research",
+          description: "Ongoing and past research projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Publications in reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Full CV as a PDF below; the page is a readable summary.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "post-google-gemini-updates-flash-1-5-gemma-2-and-project-astra",
+        
+          title: 'Google Gemini updates: Flash 1.5, Gemma 2 and Project Astra <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "We’re sharing updates across our Gemini family of models and a glimpse of Project Astra, our vision for the future of AI assistants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/", "_blank");
+          
+        },
+      },{id: "post-displaying-external-posts-on-your-al-folio-blog",
+        
+          title: 'Displaying External Posts on Your al-folio Blog <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://medium.com/@al-folio/displaying-external-posts-on-your-al-folio-blog-b60a1d241a0a?source=rss-17feae71c3c4------2", "_blank");
+          
+        },
+      },{id: "news-presented-demographic-representativeness-of-the-radx-up-cohort-at-jsm-2025",
+          title: 'Presented Demographic Representativeness of the RADx-Up Cohort at JSM 2025.',
+          description: "",
+          section: "News",},{id: "news-dialysis-facility-closures-in-the-us-from-2018-to-2024-is-out-in-ajkd-paper",
+          title: 'Dialysis Facility Closures in the US From 2018 to 2024 is out in...',
+          description: "",
+          section: "News",},{id: "news-earned-the-epic-cosmos-super-user-badge",
+          title: 'Earned the Epic Cosmos Super User badge.',
+          description: "",
+          section: "News",},{id: "news-first-author-manuscript-in-preparation-generalizability-score-to-assess-sample-representativeness-computation-and-visualization",
+          title: 'First-author manuscript in preparation: Generalizability Score to Assess Sample Representativeness — Computation and...',
+          description: "",
+          section: "News",},{id: "news-dialysis-facility-closures-in-the-us-from-2018-to-2024-selected-as-a-2026-ajkd-editors-choice-james-s-kaufman-early-career-award-article-paper",
+          title: 'Dialysis Facility Closures in the US From 2018 to 2024 selected as a...',
+          description: "",
+          section: "News",},{id: "news-spoke-at-the-asa-statistical-consulting-section-webinar-and-panel-building-a-sustainable-career-in-collaborative-statistics-in-2026-retention-growth-and-negotiation-with-ryan-peterson-university-of-iowa-and-saunak-sen-university-of-tennessee-health-science-center",
+          title: 'Spoke at the ASA Statistical Consulting Section webinar and panel, Building a Sustainable...',
+          description: "",
+          section: "News",},{id: "projects-modeling-rapid-kidney-decline-in-ckdu",
+          title: 'Modeling rapid kidney decline in CKDu',
+          description: "Which statistical model you choose changes who counts as a rapid decliner.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_project/";
+            },},{id: "projects-measuring-who-a-cohort-actually-represents",
+          title: 'Measuring who a cohort actually represents',
+          description: "A generalizability score for comparing a study sample against the population it claims to describe.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_project/";
+            },},{id: "projects-dialysis-care-surveillance-vaccination-and-access",
+          title: 'Dialysis care — surveillance, vaccination, and access',
+          description: "Trials and national studies on COVID-19 surveillance in dialysis facilities and on where dialysis care is disappearing.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_project/";
+            },},{id: "projects-qtc-and-cardiac-risk-in-sickle-cell-disease",
+          title: 'QTc and cardiac risk in sickle cell disease',
+          description: "First-author work on QTc duration in adults and children with sickle cell disease, and the genetic and metabolic studies around it.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_project/";
+            },},{id: "projects-dialysis-care-surveillance-vaccination-and-access",
+          title: 'Dialysis care — surveillance, vaccination, and access',
+          description: "A nationwide screening trial, a circadian vaccination question, and where dialysis care is disappearing.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/5_project/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%78%75%65%79%75@%73%74%61%6E%66%6F%72%64.%65%64%75", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=-yFgrd8AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-6051-3241", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/icesnowsun", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/Snow_XueYu", "_blank");
+        },
+      },{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/cv.pdf", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
