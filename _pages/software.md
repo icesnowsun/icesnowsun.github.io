@@ -14,6 +14,9 @@ A free, no-code flowchart maker for study diagrams.
 <a href="https://icesnowsun.github.io/flowform/" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">
   Open FlowForm
 </a>
+<a href="https://icesnowsun.github.io/flowform/?lang=zh" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">
+  中文界面
+</a>
 <a href="https://github.com/icesnowsun/flowform" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">
   Source on GitHub
 </a>
@@ -39,7 +42,10 @@ researchers I built this for are working with patient data, and a tool that
 needs them to paste cohort counts into someone else's server is a tool they
 cannot use.
 
-The interface is available in English and Chinese.
+The interface is available in English and Chinese. It follows the browser's
+language by default, can be switched at any time, and
+[`?lang=zh`](https://icesnowsun.github.io/flowform/?lang=zh) opens it directly in
+Chinese.
 
 **History.** FlowForm is the successor to the Research Flowchart Generator, a
 single-file browser app I wrote for the same purpose; it was used to create over
