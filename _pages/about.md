@@ -28,31 +28,35 @@ latest_posts:
 ---
 
 I am a biostatistician in the Division of Nephrology at Stanford School of
-Medicine. My work is about learning from imperfect clinical and population
-health data — and, increasingly, about the methodological choices that quietly
-determine what we conclude from it.
+Medicine. I work on developing, evaluating, and improving **clinical prediction
+models** built from electronic health records and cohort data — and on the
+question underneath that work: how testing frequency, patient selection, and
+what the data happen to capture shape what a model learns, and how reliably it
+performs once it meets a different population.
 
-Three questions run through most of what I do. **How do we model a disease
-trajectory?** In a cohort followed for chronic kidney disease of uncertain
-etiology in Sri Lanka, comparing OLS, linear mixed-effects, and latent class
-mixed-effects approaches to the same eGFR data sorts patients differently — the
-share identified as rapid decliners shifts substantially depending on the model
-alone, and on whether it is fitted pooled or stratified. **Who does a cohort
-actually represent?** Similarity-based generalizability scores computed on
-aggregate demographics can look reassuring while concealing which subgroups are
-missing. **And when is a model ready to inform care?** That question has pulled
-me toward the responsible evaluation of predictive models and AI in healthcare.
+That question keeps showing up in concrete forms. Fitting ordinary
+individual-level slopes, linear mixed-effects models, and latent class mixed
+models to the same kidney-function data moves the share of patients labeled
+rapid decliners from 2.8% to 31.0% among women, and from 0.9% to 20.8% among
+men — the data never changed, only the model and whether it was fitted
+sex-stratified. A generalizability score computed on a national cohort's
+aggregate demographics can look reassuring while the subgroup it was supposed to
+reach is missing. A water sample below the detection limit is not a zero, and
+treating it as one quietly biases an exposure estimate.
 
-The applications so far have been in chronic kidney disease, sickle cell
-disease, and national COVID-19 research cohorts — including a nationwide
-cluster randomized trial across dialysis facilities and a study of dialysis
-facility closures that was selected as a
-[2026 AJKD Editors' Choice](https://doi.org/10.1053/j.ajkd.2025.12.003) article.
+Most of this has played out in kidney disease: chronic kidney disease of unknown
+etiology in Sri Lankan agricultural communities, kidney care access in the U.S.,
+environmental exposure assessment, and RADx-UP, the NIH COVID-19 testing
+initiative in underserved communities. More recently I have been building
+cohorts in Epic Cosmos and applying causal-inference designs — target trial
+emulation, difference-in-differences — to questions about vaccination and health
+policy.
 
-Alongside the analysis I build things that let non-statisticians do more for
-themselves: reusable R and SAS workflows, and a browser-based flowchart tool
-for clinical fellows without coding experience. I mentor summer research
-students through Stanford's HBMC-REACH post-baccalaureate program and chair the
+Alongside the analysis I build tools. [FlowForm]({{ '/software/' | relative_url }})
+is a free, no-code flowchart maker for researchers without programming
+experience, with templates for STROBE, CONSORT, PRISMA 2020, and STARD; it runs
+entirely in the browser so no study data leave the user's machine. I mentor
+medical students each summer through Stanford's REACH-HBMC program and chair the
 communications subcommittee of the
 [Quantitative Staff Network](https://www.quantitativestaffnetwork.org/).
 
